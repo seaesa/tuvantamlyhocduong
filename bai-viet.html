@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài viết · Góc Lắng Nghe</title>
+<meta name="description" content="Bài viết chia sẻ kiến thức tâm lý học đường.">
+<meta name="theme-color" content="#e7eae8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+<header data-site-header></header>
+<main id="main">
+<section class="hero">
+<div class="wrap article-head" data-head></div>
+</section>
+<section style="padding-top:0" data-article>
+<div class="wrap article-body">
+<div data-side></div>
+<div>
+<article class="prose" data-body></article>
+<div class="cta" style="margin-top:56px;max-width:68ch">
+<div><h2 style="font-size:1.6rem">Bạn đang lo về điều tương tự?</h2><p style="color:var(--ink-2);margin-top:8px">Viết vài dòng cho chuyên gia, mọi chia sẻ được giữ kín.</p></div>
+<a class="btn btn--red" href="dang-ky.html">Đăng ký tư vấn</a>
+</div>
+</div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<div class="sec-head sec-head--solo"><h2>Đọc tiếp</h2></div>
+<div class="posts" data-more></div>
+</div>
+</section>
+</main>
+<footer data-site-footer></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/lunar.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = id && Store.post(id);
+  const head = document.querySelector("[data-head]");
+  const side = document.querySelector("[data-side]");
+  if (!p || !p.published) {
+    head.innerHTML = `<div class="sheet__num" style="color:var(--ink-2)">0</div><div><h1>Không tìm thấy bài viết</h1><p class="lead" style="margin-top:16px">Bài viết có thể đã bị gỡ hoặc đường dẫn chưa đúng.</p><div class="btn-row" style="margin-top:24px"><a class="btn btn--ink" href="blog.html">Về trang blog</a></div></div>`;
+    document.querySelector("[data-article]").hidden = true;
+  } else {
+    document.title = p.title + " · Góc Lắng Nghe";
+    const [y, m, d] = p.date.slice(0, 10).split("-").map(Number);
+    const dt = new Date(y, m - 1, d), L = Lunar.toLunar(d, m, y);
+    head.innerHTML = `<div class="sheet">
+        <div class="sheet__top"><span>Tháng ${m}</span><span>${y}</span></div>
+        <div class="sheet__body"><div class="sheet__num${dt.getDay() === 0 ? " is-red" : ""}">${d}</div><p style="font-weight:800;margin-top:8px">${WEEKDAYS[dt.getDay()]}</p></div>
+        <div class="sheet__foot"><span>Âm lịch ${L.day}/${L.month}</span></div>
+      </div>
+      <div>
+        <h1>${esc(p.title)}</h1>
+        <p class="lead" style="margin-top:20px">${esc(p.excerpt)}</p>
+        <div class="article-meta"><a href="blog.html?chu-de=${encodeURIComponent(p.category)}">${esc(p.category)}</a><span>Đăng ngày ${fmtDate(p.date)}</span><span>${p.readMin || 5} phút đọc</span><span>Góc Lắng Nghe</span></div>
+      </div>`;
+    document.querySelector("[data-body]").innerHTML = renderContent(p.content);
+  }
+  side.innerHTML = `<a class="back" href="blog.html">${icon("back")}Tất cả bài viết</a>`;
+  const more = Store.publishedPosts().filter(x => x.id !== id).slice(0, 3);
+  document.querySelector("[data-more]").innerHTML = more.map(x => postCard(x)).join("");
+});
+</script>
+</body>
+</html>

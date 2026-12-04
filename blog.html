@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Góc Lắng Nghe</title>
+<meta name="description" content="Kiến thức tâm lý ngắn gọn, dễ áp dụng cho cha mẹ và học sinh.">
+<meta name="theme-color" content="#e7eae8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+<header data-site-header></header>
+<main id="main">
+<section class="hero" style="padding-bottom:0">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom:0">
+<h1>Góc chia sẻ</h1>
+<p class="lead">Kiến thức tâm lý ngắn gọn, dễ áp dụng cho cha mẹ và học sinh. Mỗi bài là một tờ lịch, ghi ngày đăng và thời gian đọc.</p>
+</div>
+</div>
+</section>
+<section style="padding-top:40px">
+<div class="wrap">
+<div class="tools">
+<div class="filters" role="group" aria-label="Lọc theo chủ đề" data-filters></div>
+<label class="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only">Tìm bài viết</span><input type="search" placeholder="Tìm bài viết…" data-search></label>
+</div>
+<div class="posts" data-posts aria-live="polite"></div>
+</div>
+</section>
+</main>
+<footer data-site-footer></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/lunar.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.querySelector("[data-filters]");
+  const search = document.querySelector("[data-search]");
+  const list = document.querySelector("[data-posts]");
+  let cat = new URLSearchParams(location.search).get("chu-de") || "Tất cả", q = "";
+  box.innerHTML = ["Tất cả", ...CATEGORIES].map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+  function draw() {
+    box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cat)));
+    const ps = Store.publishedPosts().filter(p => (cat === "Tất cả" || p.category === cat) && (!q || norm(p.title + " " + p.excerpt).includes(norm(q))));
+    list.innerHTML = ps.length ? ps.map((p, i) => postCard(p, i === 0 && cat === "Tất cả" && !q, "h2")).join("")
+      : `<div class="empty"><div class="empty__num">0</div><p>Chưa có bài viết nào khớp với “${esc(q || cat)}”.</p><button class="btn btn--ink btn--sm" type="button" data-reset>Xem tất cả bài viết</button></div>`;
+  }
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cat = b.dataset.c; draw(); } });
+  search.addEventListener("input", e => { q = e.target.value.trim(); draw(); });
+  list.addEventListener("click", e => { if (e.target.closest("[data-reset]")) { cat = "Tất cả"; q = ""; search.value = ""; draw(); } });
+  draw();
+});
+</script>
+</body>
+</html>
