@@ -307,5 +307,4 @@ Backboard Red surfaces with gold headings/links and cream text; footer headings 
 - **Don't** round corners or add drop shadows; the sheet stack edge is the only depth.
 - **Don't** use a second typeface or weights other than 400/600/800.
 - **Don't** put gold on paper or red on large decorative areas outside the backboard.
-- **Don't** add tilts, tape or skeuomorphic texture beyond the calendar's own materials (perforations, stubs, ruled lines, hanger rings).
 - **Don't** add motion beyond state transitions (150–250ms) and the tear.
