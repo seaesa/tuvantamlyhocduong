@@ -3,44 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Góc Lắng Nghe · Bản xem trước</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f3ee; color: #1b2340;
-         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
-  main { width: 100%; max-width: 760px; }
-  h1 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 6px; letter-spacing: -.02em; }
-  p.lead { margin: 0 0 28px; color: #4a5474; }
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  a.card { display: block; padding: 22px; border-radius: 16px; background: #fff; color: inherit; text-decoration: none;
-           border: 1px solid #dcd8cf; box-shadow: 0 1px 0 #fff inset, 0 8px 24px -18px #1b2340; transition: .15s ease; }
-  a.card:hover, a.card:focus-visible { transform: translateY(-2px); border-color: #1d4fb8; box-shadow: 0 12px 28px -18px #1d4fb8; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-         color: #1d4fb8; background: #e6ecff; padding: 3px 9px; border-radius: 999px; }
-  h2 { font-size: 20px; margin: 12px 0 6px; }
-  p { margin: 0; color: #4a5474; font-size: 14px; }
-  footer { margin-top: 26px; font-size: 13px; color: #6b7390; }
-</style>
+<title>Góc Lắng Nghe · Tư vấn tâm lý học đường</title>
+<meta name="description" content="Tư vấn tâm lý học đường cho học sinh THCS–THPT, phụ huynh và nhà trường.">
+<meta name="theme-color" content="#1a6cad">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<main>
-  <h1>Góc Lắng Nghe · Bản xem trước</h1>
-  <p class="lead">Hai phương án thiết kế cho cùng một website tư vấn tâm lý học đường.</p>
-  <div class="grid">
-    <a class="card" href="/preview-1/">
-      <span class="tag">Preview 1</span>
-      <h2>Nhãn vở · Cobalt</h2>
-      <p>Bản đầu: nhãn vở học sinh, giấy xanh cobalt, điểm vàng hồng.</p>
-    </a>
-    <a class="card" href="/preview-2/">
-      <span class="tag">Preview 2</span>
-      <h2>Lịch bloc · Mực đỏ</h2>
-      <p>Bản mới nhất: lịch bloc treo tường, mực đen – đỏ, kèm âm lịch.</p>
-    </a>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header data-site-header></header>
+<main id="main">
+<section class="hero" aria-roledescription="carousel" aria-label="Giới thiệu nổi bật">
+  <div class="hero__track">
+    <div class="slide is-on" role="group" aria-roledescription="slide" aria-label="1 / 3"><div class="container slide__inner">
+      <div><h1>Lắng nghe để con lớn lên vững vàng</h1>
+        <p>Đồng hành cùng học sinh THCS–THPT và phụ huynh qua những năm tháng nhiều áp lực nhất của tuổi học trò.</p>
+        <div class="slide__actions"><a class="btn btn--white" href="#dang-ky">Đăng ký tư vấn</a><a class="btn btn--ghost-light" href="/gioi-thieu">Gặp chuyên gia</a></div></div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="tile"><span data-icon="heart"></span>Cảm xúc</div><div class="tile tile--solid"><span data-icon="users"></span>Gia đình</div><div class="tile"><span data-icon="cap"></span>Học tập</div>
+        <div class="tile tile--accent"><span data-icon="chat"></span>Lắng nghe</div><div class="tile"><span data-icon="shield"></span>An toàn</div><div class="tile tile--solid"><span data-icon="compass"></span>Định hướng</div>
+        <div class="tile"><span data-icon="book"></span>Thi cử</div><div class="tile tile--solid"><span data-icon="sprout"></span>Trưởng thành</div><div class="tile"><span data-icon="brain"></span>Tâm lý</div>
+      </div></div></div>
+    <div class="slide slide--2" role="group" aria-roledescription="slide" aria-label="2 / 3"><div class="container slide__inner">
+      <div><h2>Hiểu con hơn, trò chuyện nhẹ nhàng hơn</h2>
+        <p>Khi con ít nói, hay cáu gắt hay thu mình, cha mẹ không phải tự xoay xở một mình.</p>
+        <div class="slide__actions"><a class="btn btn--white" href="/dich-vu#phu-huynh">Tư vấn cho phụ huynh</a><a class="btn btn--ghost-light" href="/blog?chu-de=phu-huynh">Đọc bài viết</a></div></div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="tile tile--solid"><span data-icon="users"></span>Cha mẹ</div><div class="tile"><span data-icon="chat"></span>Trò chuyện</div><div class="tile tile--accent"><span data-icon="heart"></span>Gắn kết</div>
+        <div class="tile"><span data-icon="home"></span>Gia đình</div><div class="tile tile--solid"><span data-icon="shield"></span>Giới hạn</div><div class="tile"><span data-icon="sprout"></span>Lớn lên</div>
+        <div class="tile tile--solid"><span data-icon="book"></span>Kiến thức</div><div class="tile"><span data-icon="target"></span>Mục tiêu</div><div class="tile"><span data-icon="clock"></span>Thời gian</div>
+      </div></div></div>
+    <div class="slide slide--3" role="group" aria-roledescription="slide" aria-label="3 / 3"><div class="container slide__inner">
+      <div><h2>Chương trình sức khoẻ tinh thần học đường</h2>
+        <p>Chuyên đề kỹ năng sống, tập huấn giáo viên và quy trình hỗ trợ học sinh gặp khó khăn.</p>
+        <div class="slide__actions"><a class="btn btn--white" href="/dich-vu#truong-hoc">Xem chương trình</a><a class="btn btn--ghost-light" href="#dang-ky">Liên hệ hợp tác</a></div></div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="tile"><span data-icon="cap"></span>Học sinh</div><div class="tile tile--accent"><span data-icon="briefcase"></span>Giáo viên</div><div class="tile tile--solid"><span data-icon="home"></span>Nhà trường</div>
+        <div class="tile tile--solid"><span data-icon="book"></span>Chuyên đề</div><div class="tile"><span data-icon="users"></span>Tập huấn</div><div class="tile"><span data-icon="shield"></span>Sàng lọc</div>
+        <div class="tile"><span data-icon="target"></span>Kỹ năng</div><div class="tile"><span data-icon="award"></span>Chất lượng</div><div class="tile tile--solid"><span data-icon="heart"></span>Đồng hành</div>
+      </div></div></div>
   </div>
-  <footer>Chọn một bản để xem toàn bộ trang.</footer>
+  <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Banner trước"><span data-icon="chev"></span></button>
+  <button class="hero__arrow hero__arrow--next" type="button" aria-label="Banner sau"><span data-icon="chev"></span></button>
+  <div class="hero__dots"></div>
+</section>
+
+<section class="sec" aria-labelledby="about-h"><div class="container">
+  <h2 class="sec-title" id="about-h">Về Góc Lắng Nghe</h2>
+  <div class="about" style="margin-top:36px">
+    <div class="about__text">
+      <p><b>Góc Lắng Nghe</b> là phòng tư vấn tâm lý học đường dành cho học sinh THCS–THPT và gia đình. Chúng tôi tin rằng mỗi khó khăn của tuổi mới lớn đều có thể được gỡ dần, khi có người thật sự lắng nghe.</p>
+      <ul class="about__list">
+        <li><span data-icon="check"></span><span>Chuyên gia được đào tạo bài bản về tâm lý học lâm sàng và học đường.</span></li>
+        <li><span data-icon="check"></span><span>Phương pháp dựa trên bằng chứng, phù hợp lứa tuổi.</span></li>
+        <li><span data-icon="check"></span><span>Bảo mật thông tin, không chia sẻ với nhà trường khi chưa có sự đồng ý.</span></li>
+      </ul>
+      <a class="btn btn--blue" href="/gioi-thieu">Về chuyên gia <span data-icon="arrow"></span></a>
+    </div>
+    <div class="about__card">
+      <div class="avatar" aria-hidden="true">MA</div>
+      <div><h3>ThS. Nguyễn Minh An</h3><div class="role">Chuyên gia tâm lý học đường</div>
+        <p>Thạc sĩ Tâm lý học lâm sàng, hơn 10 năm làm việc cùng học sinh, giáo viên và phụ huynh.</p>
+        <span class="sample">Hồ sơ mẫu</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stats" aria-label="Con số nổi bật"><div class="container">
+  <div class="stats__grid">
+    <div class="stat"><div class="stat__num" data-count="10" data-suffix="+">10+</div><div class="stat__label">Năm kinh nghiệm<br>tư vấn học đường</div></div>
+    <div class="stat"><div class="stat__num" data-count="1200" data-suffix="+">1.200+</div><div class="stat__label">Ca tư vấn học sinh<br>và gia đình</div></div>
+    <div class="stat"><div class="stat__num" data-count="35" data-suffix="+">35+</div><div class="stat__label">Trường học đã<br>đồng hành</div></div>
+    <div class="stat"><div class="stat__num" data-count="96" data-suffix="%">96%</div><div class="stat__label">Phụ huynh hài lòng<br>sau tư vấn</div></div>
+  </div>
+  <p class="stats__note">Số liệu mẫu – cần thay bằng số liệu thật.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="svc-h"><div class="container">
+  <h2 class="sec-title" id="svc-h">Dịch vụ tư vấn</h2>
+  <p class="sec-lead">Từ một buổi trò chuyện riêng với em, đến chương trình đồng hành dài hạn cùng gia đình và nhà trường.</p>
+  <div class="grid-3"><article class="svc"><div class="svc__icon"><span data-icon="user"></span></div><h3>Tư vấn cá nhân cho học sinh</h3><p>Không gian riêng để em nói về lo âu, buồn bã, chuyện bạn bè, thầy cô hay chính mình.</p><a class="more" href="/dich-vu#ca-nhan">Xem thêm <span data-icon="chev"></span><span class="sr-only">: Tư vấn cá nhân cho học sinh</span></a></article><article class="svc"><div class="svc__icon"><span data-icon="users"></span></div><h3>Tư vấn cho phụ huynh</h3><p>Hiểu tâm lý tuổi mới lớn, tìm cách trò chuyện và đặt giới hạn mà không làm rạn nứt quan hệ.</p><a class="more" href="/dich-vu#phu-huynh">Xem thêm <span data-icon="chev"></span><span class="sr-only">: Tư vấn cho phụ huynh</span></a></article><article class="svc"><div class="svc__icon"><span data-icon="home"></span></div><h3>Tư vấn gia đình</h3><p>Cả nhà cùng ngồi lại, gỡ dần những mâu thuẫn và xây lại cách giao tiếp an toàn.</p><a class="more" href="/dich-vu#gia-dinh">Xem thêm <span data-icon="chev"></span><span class="sr-only">: Tư vấn gia đình</span></a></article><article class="svc"><div class="svc__icon"><span data-icon="compass"></span></div><h3>Hướng nghiệp</h3><p>Khám phá sở thích, năng lực, giá trị để chọn khối thi, chọn ngành phù hợp.</p><a class="more" href="/dich-vu#huong-nghiep">Xem thêm <span data-icon="chev"></span><span class="sr-only">: Hướng nghiệp</span></a></article><article class="svc"><div class="svc__icon"><span data-icon="book"></span></div><h3>Vượt qua áp lực thi cử</h3><p>Nhận diện lo âu thi cử, kỹ thuật thư giãn và lập kế hoạch ôn tập vừa sức.</p><a class="more" href="/dich-vu#thi-cu">Xem thêm <span data-icon="chev"></span><span class="sr-only">: Vượt qua áp lực thi cử</span></a></article><article class="svc"><div class="svc__icon"><span data-icon="cap"></span></div><h3>Chương trình cho nhà trường</h3><p>Chuyên đề kỹ năng sống, tập huấn giáo viên chủ nhiệm, sàng lọc và hỗ trợ học sinh.</p><a class="more" href="/dich-vu#truong-hoc">Xem thêm <span data-icon="chev"></span><span class="sr-only">: Chương trình cho nhà trường</span></a></article></div>
+</div></section>
+
+<section class="sec sec--gray" aria-labelledby="blog-h"><div class="container">
+  <h2 class="sec-title" id="blog-h">Bài viết mới nhất</h2>
+  <p class="sec-lead">Kiến thức tâm lý ngắn gọn, dễ đọc cho cha mẹ và học sinh.</p>
+  <div class="grid-3" data-latest-posts="3"></div>
+  <div class="sec-foot"><a class="btn btn--outline" href="/blog">Xem tất cả bài viết</a></div>
+</div></section>
+
+<section class="sec" aria-labelledby="testi-h"><div class="container">
+  <h2 class="sec-title" id="testi-h">Cảm nhận từ phụ huynh</h2>
+  <p class="sec-lead">Những chia sẻ dưới đây là nội dung mẫu, minh hoạ cho phần đánh giá.</p>
+  <div class="testi">
+    <figure class="tcard"><div class="tcard__avatar" style="background:#1a6cad">H</div><div class="stars" data-stars></div><blockquote>“Sau vài buổi, con chịu kể chuyện ở trường nhiều hơn. Tôi cũng học được cách hỏi mà không làm con khó chịu.”</blockquote><figcaption><cite>Chị Hoa <span>/ Phụ huynh lớp 8</span></cite></figcaption></figure>
+    <figure class="tcard"><div class="tcard__avatar" style="background:#237047">K</div><div class="stars" data-stars></div><blockquote>“Em từng mất ngủ cả tháng trước kỳ thi. Giờ em biết cách thở và chia nhỏ việc ôn tập, đỡ hoảng hơn nhiều.”</blockquote><figcaption><cite>Khang <span>/ Học sinh lớp 12</span></cite></figcaption></figure>
+    <figure class="tcard"><div class="tcard__avatar" style="background:#b5531d">T</div><div class="stars" data-stars></div><blockquote>“Chuyên đề cho giáo viên chủ nhiệm rất thực tế, có quy trình rõ ràng khi phát hiện học sinh gặp khó khăn.”</blockquote><figcaption><cite>Cô Thảo <span>/ Giáo viên THCS</span></cite></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="contact" id="dang-ky" aria-labelledby="contact-h"><div class="container">
+  <div class="contact__intro">
+    <h2 id="contact-h">Đăng ký tư vấn</h2>
+    <p>Để lại vài thông tin, chuyên gia sẽ gọi lại để hiểu thêm và hẹn lịch phù hợp. Không cần viết dài, không cần chuẩn bị trước.</p>
+    <ul class="clist">
+      <li><span data-icon="phone"></span><div><b>Hotline</b><a data-hotline></a></div></li>
+      <li><span data-icon="mail"></span><div><b>Email</b><a data-email></a></div></li>
+      <li><span data-icon="clock"></span><div><b>Giờ tư vấn</b><span data-hours></span></div></li>
+    </ul>
+  </div>
+  <div class="form-card">
+    <h3>Thông tin đăng ký</h3>
+    <p class="form-card__lead">Các mục có dấu <span class="req">*</span> là bắt buộc.</p>
+    <div data-register></div>
+  </div>
+</div></section>
 </main>
+<footer data-site-footer></footer>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/main.js"></script>
+
 </body>
 </html>

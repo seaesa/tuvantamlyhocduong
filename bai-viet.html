@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài viết · Góc Lắng Nghe</title>
+<meta name="description" content="Bài viết chia sẻ kiến thức tâm lý học đường.">
+<meta name="theme-color" content="#1a6cad">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header data-site-header></header>
+<main id="main">
+<section class="pbanner"><div class="container">
+  <nav class="crumbs" aria-label="Đường dẫn" style="margin-bottom:10px"><a href="/">Trang chủ</a><span data-icon="chev"></span><a href="/blog">Blog</a><span data-icon="chev"></span><span data-crumb-cat></span></nav>
+  <h1 data-title>Bài viết</h1>
+  <div class="article__meta" data-meta></div>
+</div></section>
+<section class="sec"><div class="container layout">
+  <article>
+    <div class="prose" data-body></div>
+    <div class="article__foot" data-foot>
+      <a class="btn btn--blue" href="/dang-ky">Đăng ký tư vấn <span data-icon="arrow"></span></a>
+      <div class="share">Chia sẻ: <a data-share-fb href="#" target="_blank" rel="noopener" aria-label="Chia sẻ Facebook"><span data-icon="facebook"></span></a><button type="button" data-copy aria-label="Sao chép liên kết"><span data-icon="link"></span></button></div>
+    </div>
+    <div class="related" data-related-wrap><h2>Bài viết liên quan</h2><div class="grid-2" data-related></div></div>
+    <div class="empty" data-missing hidden><span data-icon="file"></span><h2>Không tìm thấy bài viết</h2><p>Bài viết có thể đã bị gỡ hoặc đường dẫn chưa đúng.</p><a class="btn btn--outline btn--sm" href="/blog">Về trang Blog</a></div>
+  </article>
+  <aside class="sidebar">
+  <div class="widget"><h3>Tìm kiếm</h3><form class="wsearch" data-wsearch role="search"><label class="sr-only" for="wq">Tìm bài viết</label><input id="wq" name="q" type="search" placeholder="Nhập từ khoá..."><button type="submit" aria-label="Tìm"><span data-icon="search"></span></button></form></div>
+  <div class="widget"><h3>Chuyên mục</h3><ul class="wcats" data-wcats></ul></div>
+  <div class="widget"><h3>Bài viết mới</h3><ul class="wrecent" data-wrecent></ul></div>
+  <div class="wbox widget"><h3>Cần trò chuyện?</h3><p>Chuyên gia sẵn sàng lắng nghe trong giờ tư vấn.</p><a class="btn btn--white" href="/dang-ky">Đăng ký tư vấn</a><a class="btn btn--ghost-light" data-hotline href="#"></a></div>
+</aside>
+</div></section>
+</main>
+<footer data-site-footer></footer>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/main.js"></script>
+<script>
+function sidebar(active){
+  const all = Store.publishedPosts();
+  document.querySelector('[data-wcats]').innerHTML = `<li><a href="/blog"${!active?' aria-current="true"':''}>Tất cả <small>${all.length}</small></a></li>` + CATEGORIES.map(c=>`<li><a href="/blog?chu-de=${c.id}"${active===c.id?' aria-current="true"':''}>${esc(c.name)} <small>${all.filter(p=>p.category===c.id).length}</small></a></li>`).join('');
+  document.querySelector('[data-wrecent]').innerHTML = all.slice(0,4).map(p=>`<li>${coverHTML(p.category,false)}<div><a href="/bai-viet?id=${encodeURIComponent(p.id)}">${esc(p.title)}</a><small>${fmtDate(p.date)}</small></div></li>`).join('');
+  document.querySelector('[data-wsearch]').addEventListener('submit', e => { e.preventDefault(); location.href = '/blog?q=' + encodeURIComponent(e.target.q.value.trim()); });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const id = new URLSearchParams(location.search).get('id');
+  const p = Store.post(id);
+  const ok = p && p.published;
+  sidebar(ok ? p.category : '');
+  if (!ok) {
+    document.querySelector('[data-title]').textContent = 'Không tìm thấy bài viết';
+    document.querySelector('[data-crumb-cat]').textContent = 'Không tìm thấy';
+    ['[data-body]','[data-foot]','[data-related-wrap]'].forEach(s => document.querySelector(s).hidden = true);
+    document.querySelector('[data-missing]').hidden = false; return;
+  }
+  document.title = p.title + ' · Góc Lắng Nghe';
+  document.querySelector('[data-title]').textContent = p.title;
+  document.querySelector('[data-crumb-cat]').innerHTML = `<a href="/blog?chu-de=${p.category}">${esc(catName(p.category))}</a>`;
+  document.querySelector('[data-meta]').innerHTML = `<span>${icon('calendar')}${fmtDate(p.date)}</span><span>${icon('clock')}${p.readMin||5} phút đọc</span><span>${icon('user')}ThS. Nguyễn Minh An</span>`;
+  document.querySelector('[data-body]').innerHTML = renderContent(p.content);
+  document.querySelector('[data-share-fb]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.href);
+  document.querySelector('[data-copy]').addEventListener('click', async e => { try { await navigator.clipboard.writeText(location.href); e.currentTarget.setAttribute('aria-label','Đã sao chép'); e.currentTarget.innerHTML = icon('check'); } catch (_) {} });
+  const rel = Store.publishedPosts().filter(x => x.id !== p.id).sort((a,b) => (b.category===p.category) - (a.category===p.category)).slice(0,2);
+  document.querySelector('[data-related]').innerHTML = rel.map(x => postCard(x)).join('');
+});
+</script>
+</body>
+</html>
