@@ -1,5 +1,4 @@
 .impeccable/
 .vercel/
-.DS_Store
-.vercel
 .env*
+.DS_Store
