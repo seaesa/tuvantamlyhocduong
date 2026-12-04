@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Bỏ qua đến nội dung</a>
 <header data-site-header></header>
 <main id="main">
-<section class="pbanner"><div class="container">
+<section class="pbanner" style="--bg:url(/assets/img/banner-blog.webp)"><div class="container">
   <h1>Blog chia sẻ kiến thức</h1>
   <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span data-icon="chev"></span><span>Blog</span></nav>
 </div></section>
@@ -39,7 +39,7 @@
 function sidebar(active){
   const all = Store.publishedPosts();
   document.querySelector('[data-wcats]').innerHTML = `<li><a href="/blog"${!active?' aria-current="true"':''}>Tất cả <small>${all.length}</small></a></li>` + CATEGORIES.map(c=>`<li><a href="/blog?chu-de=${c.id}"${active===c.id?' aria-current="true"':''}>${esc(c.name)} <small>${all.filter(p=>p.category===c.id).length}</small></a></li>`).join('');
-  document.querySelector('[data-wrecent]').innerHTML = all.slice(0,4).map(p=>`<li>${coverHTML(p.category,false)}<div><a href="/bai-viet?id=${encodeURIComponent(p.id)}">${esc(p.title)}</a><small>${fmtDate(p.date)}</small></div></li>`).join('');
+  document.querySelector('[data-wrecent]').innerHTML = all.slice(0,4).map(p=>`<li>${coverHTML(p,false)}<div><a href="/bai-viet?id=${encodeURIComponent(p.id)}">${esc(p.title)}</a><small>${fmtDate(p.date)}</small></div></li>`).join('');
   document.querySelector('[data-wsearch]').addEventListener('submit', e => { e.preventDefault(); location.href = '/blog?q=' + encodeURIComponent(e.target.q.value.trim()); });
 }
 document.addEventListener('DOMContentLoaded', () => {

@@ -148,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div><label class="flabel" for="e-date">Ngày đăng</label><input class="input" id="e-date" name="date" type="date" value="${esc(p.date)}"></div>
           <div><label class="flabel" for="e-min">Phút đọc</label><input class="input" id="e-min" name="readMin" type="number" min="1" max="60" value="${esc(p.readMin)}"></div>
         </div>
+        <div class="field"><label class="flabel" for="e-img">Ảnh bìa (đường dẫn ảnh, không bắt buộc)</label><input class="input" id="e-img" name="image" type="text" placeholder="https://... hoặc /assets/img/ten-anh.webp" value="${esc(p.image || "")}"><p class="hint">Để trống sẽ dùng ảnh có sẵn hoặc nền màu theo chuyên mục.</p></div>
         <div class="field"><label class="flabel" for="e-ex">Tóm tắt <span class="req">*</span></label><textarea id="e-ex" name="excerpt" rows="2">${esc(p.excerpt)}</textarea><p class="err" data-err="excerpt"></p></div>
         <div class="field"><label class="flabel" for="e-body">Nội dung <span class="req">*</span></label><textarea id="e-body" name="content">${esc(p.content)}</textarea>
           <p class="hint">Cách viết: để trống một dòng giữa các đoạn · <b>## </b>Tiêu đề mục · <b>- </b>gạch đầu dòng · <b>&gt; </b>trích dẫn.</p><p class="err" data-err="content"></p></div>
@@ -168,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (bad) { f.elements[bad].focus(); return; }
       let id = p.id;
       if (isNew) { const base = slug(f.title.value); id = base; let n = 2; while (Store.post(id)) id = `${base}-${n++}`; }
-      Store.savePost({ id, title: f.title.value.trim(), category: f.category.value, date: f.date.value || today(), readMin: Math.max(1, parseInt(f.readMin.value, 10) || 5), excerpt: f.excerpt.value.trim(), content: f.content.value.trim(), published: f.published.checked });
+      Store.savePost({ id, title: f.title.value.trim(), category: f.category.value, date: f.date.value || today(), readMin: Math.max(1, parseInt(f.readMin.value, 10) || 5), excerpt: f.excerpt.value.trim(), content: f.content.value.trim(), image: f.image.value.trim(), published: f.published.checked });
       toast(f.published.checked ? "Đã lưu và đăng bài" : "Đã lưu bản nháp");
       state.editing = null; render();
     });

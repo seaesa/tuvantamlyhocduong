@@ -55,9 +55,15 @@
   window.fmtDate = iso => { const [y, m, d] = String(iso).slice(0, 10).split("-"); return y ? `${d}/${m}/${y}` : ""; };
   window.catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || "Chia sẻ";
   const COVER_ICON = { "phu-huynh": "users", "hoc-sinh": "cap", "ap-luc-thi-cu": "book", "huong-nghiep": "compass" };
-  window.coverHTML = (cat, tag = true) => `<div class="post__cover cover--${esc(cat)}" aria-hidden="true">${tag ? `<span class="post__tag">${esc(catName(cat))}</span>` : ""}${icon(COVER_ICON[cat] || "heart")}</div>`;
+  /* Ảnh bìa: ưu tiên ảnh nhập trong trang quản trị, sau đó ảnh có sẵn của bài mẫu, cuối cùng là nền màu theo chuyên mục. */
+  const SEED_COVERS = ["con-bong-it-noi", "ap-luc-thi-lop-10", "nhan-dien-bat-nat", "chon-khoi-thi", "giac-ngu-tuoi-teen", "ky-nang-tu-cham-soc"];
+  window.coverSrc = p => p.image || (SEED_COVERS.includes(p.id) ? `/assets/img/post-${p.id}.webp` : "");
+  window.coverHTML = (p, tag = true) => {
+    const cat = p.category, src = coverSrc(p);
+    return `<div class="post__cover cover--${esc(cat)}${src ? " has-img" : ""}" aria-hidden="true">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : icon(COVER_ICON[cat] || "heart")}${tag ? `<span class="post__tag">${esc(catName(cat))}</span>` : ""}</div>`;
+  };
   window.postCard = (p, h = "h3") => `<article class="post">
-      <a href="/bai-viet?id=${encodeURIComponent(p.id)}" tabindex="-1" aria-hidden="true">${coverHTML(p.category)}</a>
+      <a href="/bai-viet?id=${encodeURIComponent(p.id)}" tabindex="-1" aria-hidden="true">${coverHTML(p)}</a>
       <div class="post__body">
         <div class="post__meta"><span>${icon("calendar")}${fmtDate(p.date)}</span><span>${icon("clock")}${p.readMin || 5} phút đọc</span></div>
         <${h}><a href="/bai-viet?id=${encodeURIComponent(p.id)}">${esc(p.title)}</a></${h}>
