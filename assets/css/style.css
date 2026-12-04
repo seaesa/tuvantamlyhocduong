@@ -112,12 +112,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Hero slider ---------- */
 .hero { position: relative; color: #fff; background: var(--blue-900); overflow: hidden; }
 .hero__track { display: grid; }
-.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; background:
-  radial-gradient(900px 500px at 85% 30%, rgba(255,255,255,.12), transparent 60%),
-  linear-gradient(115deg, var(--blue-900) 0%, var(--blue-700) 45%, var(--blue) 100%); }
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s;
+  --tint: 13, 58, 94; background-color: var(--blue-900);
+  background-image: linear-gradient(100deg, rgba(var(--tint), .86) 0%, rgba(var(--tint), .76) 42%, rgba(var(--tint), .45) 100%), var(--bg, none);
+  background-size: cover; background-position: center; }
 .slide.is-on { opacity: 1; visibility: visible; }
-.slide--2 { background: radial-gradient(900px 500px at 80% 20%, rgba(255,255,255,.14), transparent 60%), linear-gradient(115deg, #0b4a62 0%, #13708f 50%, #1d8fb0 100%); }
-.slide--3 { background: radial-gradient(900px 500px at 80% 20%, rgba(255,255,255,.12), transparent 60%), linear-gradient(115deg, #14365e 0%, #23548c 50%, #3a73b5 100%); }
+.slide--2 { --tint: 9, 66, 88; }
+.slide--3 { --tint: 18, 50, 92; }
+@media (max-width: 900px) { .slide { background-image: linear-gradient(180deg, rgba(var(--tint), .84), rgba(var(--tint), .74)), var(--bg, none); } }
 .slide__inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; min-height: 500px; padding: 56px 0 72px; }
 .slide__kicker { display: inline-block; font: 500 14px var(--head); letter-spacing: .08em; text-transform: uppercase; color: #ffd76a; margin-bottom: 14px; }
 .slide h1, .slide h2 { color: #fff; font: 700 clamp(32px, 4.4vw, 52px)/1.12 var(--head); text-transform: uppercase; margin-bottom: 18px; }
@@ -555,7 +557,7 @@ table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
 }
 .prose p, .prose li, .prose blockquote { max-width: 34em; text-wrap: pretty; }
 
-/* ---------- Ảnh (Unsplash, xem assets/img/CREDITS.md) ---------- */
+/* ---------- Ảnh ---------- */
 .slide__photo { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; border: 6px solid rgba(255,255,255,.9); box-shadow: 0 24px 50px rgba(0,0,0,.28); background: rgba(255,255,255,.1); }
 .slide__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about__media { position: relative; }
